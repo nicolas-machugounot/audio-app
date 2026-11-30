@@ -1,0 +1,111 @@
+/* =====================================================================================
+   ParamEQ — Égaliseur paramétrique global + visualiseur + calibration de latence (Android)
+   Kotlin + Jetpack Compose · minSdk 28 (Android 9) · inspiré de Poweramp / Poweramp Equalizer
+   =====================================================================================
+
+   FONCTIONNALITÉS
+   • EQ paramétrique 10 bandes par défaut (jusqu'à 24) : Cloche, Plateau grave/aigu, Passe-bas,
+     Passe-haut, Coupe-bande, Passe-bande — fréquence, gain, Q, on/off, réglage fin +/−.
+   • Préampli manuel + anti-saturation automatique + limiteur + balance G/D.
+   • S'applique à TOUT le son du téléphone (Spotify, YouTube, Instagram, TikTok…) → casque Bluetooth
+     (WH-1000XM ou autre) : le traitement est fait dans le téléphone AVANT l'envoi Bluetooth.
+   • Import/export des profils AutoEQ / EqualizerAPO (ex. « Sony WH-1000XM5 ParametricEQ.txt »).
+   • Préréglages intégrés + préréglages perso sauvegardés.
+   • Titre en cours (Spotify, YouTube…) avec pochette, progression, ⏮ ⏯ ⏭.
+   • Visualiseur (barres / onde / cercle) avec DÉLAI réglable pour compenser la latence Bluetooth.
+   • Calculateur de délai, 4 méthodes : estimation Android, tapotement en rythme,
+     micro (écouteur plaqué contre le micro), alignement visuel flash/clic.
+   • Infos casque : codec actif (SBC/AAC/aptX/LDAC), fréquence, bits, débit LDAC, codecs disponibles,
+     tentative de changement de codec + raccourcis vers les options développeur.
+
+   ─────────────────────────────────────────────────────────────────────────────────────
+   COMMENT OBTENIR L'APK
+   Copie chaque bloc « FICHIER : chemin » dans le fichier correspondant (même arborescence).
+
+   Option A — GitHub (rien à installer sur ton PC)
+     1. Crée un dépôt GitHub, ajoute tous les fichiers (y compris .github/workflows/build.yml).
+     2. Onglet « Actions » → « Build APK » → Run workflow.
+     3. À la fin, télécharge l'artefact « ParamEQ-apk » → app-debug.apk.
+
+   Option B — Android Studio
+     1. File > Open → dossier du projet (Studio lit gradle/wrapper/gradle-wrapper.properties).
+     2. Si Studio propose de mettre à jour AGP/Gradle : refuse (versions testées figées).
+     3. Build > Build App Bundle(s)/APK(s) > Build APK(s) → app/build/outputs/apk/debug/
+
+   INSTALLATION SUR LE TÉLÉPHONE
+     • Autorise « Installer des applis inconnues » pour ton navigateur / gestionnaire de fichiers.
+     • Android 13+ : l'accès aux notifications est bloqué pour les applis installées hors Play Store.
+       Paramètres > Applis > ParamEQ > menu ⋮ > « Autoriser les paramètres restreints », puis active
+       ParamEQ dans « Accès aux notifications ».
+     • Désactive l'optimisation de batterie pour ParamEQ (sinon le moteur peut être tué).
+
+   PREMIER LANCEMENT
+     1. Onglet Égaliseur → « Démarrer le moteur ».
+     2. Onglet Lecture → autoriser le micro (obligatoire pour le visualiseur, rien n'est enregistré)
+        et l'accès aux notifications (titre en cours).
+     3. Onglet Synchro → mesurer le délai casque → Appliquer.
+
+   LIMITES ANDROID (à connaître, honnêtement)
+     • EQ global : utilise l'effet système DynamicsProcessing sur la sortie globale (session 0) +
+       les sessions publiées par les applis (Spotify). Ça marche sur la grande majorité des téléphones
+       (même principe que Wavelet / Poweramp Equalizer), mais certains constructeurs le bloquent.
+       Si un autre égaliseur (Wavelet, Dolby, Sony…) est actif, il peut prendre la priorité.
+     • Paramétrique : chaque filtre est calculé exactement (formules biquad RBJ), puis la courbe totale
+       est appliquée via 32 à 128 bandes internes. Très fidèle, sauf filtres ultra-étroits (Q > 10).
+     • Codec / débit : la LECTURE marche sur la plupart des téléphones ; le CHANGEMENT est réservé aux
+       applis système sur la plupart des téléphones → l'app tente, sinon bouton « Options développeur ».
+     • Visualiseur : certaines applis protégées (DRM) peuvent renvoyer un signal plat.
+   ===================================================================================== */
+
+
+// ===== FICHIER : settings.gradle.kts =====
+
+
+
+// ===== FICHIER : build.gradle.kts (racine) =====
+
+
+
+// ===== FICHIER : gradle.properties =====
+
+
+// ===== FICHIER : gradle/wrapper/gradle-wrapper.properties =====
+
+
+// ===== FICHIER : .github/workflows/build.yml =====
+
+
+// ===== FICHIER : app/build.gradle.kts =====
+
+
+// ===== FICHIER : app/src/main/AndroidManifest.xml =====
+
+
+// ===== FICHIER : app/src/main/java/com/parameq/app/App.kt =====
+
+
+
+// ===== FICHIER : app/src/main/java/com/parameq/app/EqModel.kt =====
+
+
+// ===== FICHIER : app/src/main/java/com/parameq/app/EqEngine.kt =====
+
+
+
+// ===== FICHIER : app/src/main/java/com/parameq/app/NowPlaying.kt =====
+
+
+
+// ===== FICHIER : app/src/main/java/com/parameq/app/Visualizer.kt =====
+
+
+
+// ===== FICHIER : app/src/main/java/com/parameq/app/Bluetooth.kt =====
+
+
+
+// ===== FICHIER : app/src/main/java/com/parameq/app/Calibrator.kt =====
+
+
+
+// ===== FICHIER : app/src/main/java/com/parameq/app/MainActivity.kt =====

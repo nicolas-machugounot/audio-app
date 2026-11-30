@@ -22,8 +22,8 @@ ParamEQ est une application Android d'equalisation paramétrique globale avec vi
 
 - Android 9 ou plus recent (`minSdk 28`)
 - Android Studio avec JDK 17
-- Android SDK 34
-- Gradle 8.9 via le wrapper fourni
+- Android SDK 36
+- Gradle 8.13 via le wrapper fourni
 - Pour le Bluetooth : un casque ou une enceinte compatible A2DP
 
 ## Obtenir l'APK

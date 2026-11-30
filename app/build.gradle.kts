@@ -6,11 +6,11 @@ plugins {
 
 android {
     namespace = "com.parameq.app"
-    compileSdk = 34
+    compileSdk = 36
     defaultConfig {
         applicationId = "com.parameq.app"
- minSdk = 28
- targetSdk = 34
+ minSdk = 26
+ targetSdk = 36
         versionCode = 1
  versionName = "1.0"
     }
@@ -40,11 +40,6 @@ dependencies {
 }
 
 android {
-    compileSdk = 36
-    defaultConfig {
-        minSdk = 26
-        targetSdk = 36
-    }
     signingConfigs {
         create("release") {
             storeFile = file(System.getenv("KEYSTORE_PATH") ?: "release.jks")
