@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <application
+        android:name=".App"
+        android:label="ParamEQ"
+        android:icon="@android:drawable/ic_media_play"
+ android:theme="@android:style/Theme.Material.NoActionBar">
+
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask">
+     <intent-filter>
+         <action android:name="android.intent.action.MAIN" />
+         <category android:name="android.intent.category.LAUNCHER" />
+     </intent-filter>
+            <intent-filter>
+         <action android:name="android.media.action.DISPLAY_AUDIO_EFFECT_CONTROL_PANEL" />
+  <category android:name="android.intent.category.DEFAULT" />
+     </intent-filter>
+        </activity>
+
+        <service android:name=".EqService" android:exported="false"
+     android:foregroundServiceType="specialUse">
+     <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+         android:value="system_wide_audio_equalizer" />
+ </service>
+
+        <service android:name=".MediaListener" android:exported="true"
+     android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+     <intent-filter>
+         <action android:name="android.service.notification.NotificationListenerService" />
+     </intent-filter>
+ </service>
+
+        <receiver android:name=".SessionReceiver" android:exported="true">
+     <intent-filter>
+  <action android:name="android.media.action.OPEN_AUDIO_EFFECT_CONTROL_SESSION" />
+  <action android:name="android.media.action.CLOSE_AUDIO_EFFECT_CONTROL_SESSION" />
+     </intent-filter>
+        </receiver>
+    </application>
+</manifest>
