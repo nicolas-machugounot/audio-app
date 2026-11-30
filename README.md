@@ -26,39 +26,12 @@ ParamEQ est une application Android d'equalisation paramétrique globale avec vi
 - Gradle 8.13 via le wrapper fourni
 - Pour le Bluetooth : un casque ou une enceinte compatible A2DP
 
-## Obtenir l'APK
-
-### Android Studio
-
-1. Ouvrir le dossier du projet dans Android Studio.
-2. Laisser Gradle synchroniser avec le wrapper fourni.
-3. Selectionner **Build > Build App Bundle(s)/APK(s) > Build APK(s)**.
-4. Recuperer l'APK dans `app/build/outputs/apk/debug/app-debug.apk`.
-
-### Ligne de commande
-
-Depuis la racine du projet :
-
-```bash
-./gradlew assembleDebug
-```
-
-L'APK est genere dans `app/build/outputs/apk/debug/app-debug.apk`.
-
-Pour construire une version release :
-
-```bash
-./gradlew assembleRelease
-```
-
-La configuration actuelle utilise la cle de signature debug pour la version release et desactive le minify.
-
 ## Installation
 
 Sur le telephone :
 
 1. Autoriser l'installation depuis le navigateur ou le gestionnaire de fichiers utilise.
-2. Installer `app-debug.apk`.
+2. Installer `app.apk`.
 3. Au premier lancement, accorder les autorisations demandees.
 
 Sur Android 13 ou plus, une application installee hors du Play Store peut necessiter que les parametres restreints soient autorises avant d'activer l'acces aux notifications.
