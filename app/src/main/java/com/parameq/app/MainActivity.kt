@@ -411,6 +411,10 @@ fun PlayerScreen(viz: VizEngine) {
     val micLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { mic = it }
 
     LaunchedEffect(Unit) {
+        if (!mic) micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+    }
+
+    LaunchedEffect(Unit) {
         while (true) {
      notif = hasNotificationAccess(ctx)
      if (notif) NowPlayingTracker.start(ctx)
@@ -552,6 +556,9 @@ fun SyncScreen(viz: VizEngine) {
     val st by Store.settings.collectAsState()
     var mic by remember { mutableStateOf(ctx.hasPerm(Manifest.permission.RECORD_AUDIO)) }
     val micLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { mic = it }
+    LaunchedEffect(Unit) {
+        if (!mic) micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+    }
     val cal = remember { Calibrator(ctx.applicationContext) }
     var mode by remember { mutableIntStateOf(0) }
     var running by remember { mutableStateOf(false) }
