@@ -11,6 +11,8 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -58,6 +60,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+        )
  setContent {
      MaterialTheme(colorScheme = darkColorScheme(primary = Accent, secondary = Accent2, background = Bg, surface = Bg)) {
          Surface(Modifier.fillMaxSize(), color = Bg) { AppRoot(viz) }
@@ -154,7 +160,7 @@ fun Small(t: String, color: Color = Color.Gray) = Text(t, fontSize = 12.sp, colo
 fun AppRoot(viz: VizEngine) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     val tabs = listOf("Égaliseur", "Lecture", "Casque", "Synchro", "Réglages")
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         ScrollableTabRow(selectedTabIndex = tab, edgePadding = 8.dp, containerColor = Bg) {
      tabs.forEachIndexed { i, t -> Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t) }) }
  }
@@ -529,9 +535,15 @@ fun HeadsetScreen() {
   else msg = "Nécessite Android 13+. Utilise les Options pour les développeurs."
      }) { Text("Appliquer") }
      msg?.let { Small(it, Color.LightGray) }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-         OutlinedButton(onClick = { ctx.openSettings(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS) }) { Text("Options développeur") }
-         OutlinedButton(onClick = { ctx.openSettings(Settings.ACTION_BLUETOOTH_SETTINGS) }) { Text("Bluetooth") }
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+         OutlinedButton(
+             onClick = { ctx.openSettings(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS) },
+             modifier = Modifier.fillMaxWidth(),
+         ) { Text("Options développeur") }
+         OutlinedButton(
+             onClick = { ctx.openSettings(Settings.ACTION_BLUETOOTH_SETTINGS) },
+             modifier = Modifier.fillMaxWidth(),
+         ) { Text("Bluetooth") }
             }
      Small("Options développeur introuvables ? Paramètres > À propos > tape 7 fois sur « Numéro de build ».")
         }
@@ -618,7 +630,7 @@ fun SyncScreen(viz: VizEngine) {
       sysText = sysVal?.let { "$it ms" } ?: "Indisponible sur ce téléphone"
          }) { Text("Estimer") }
          Spacer(Modifier.width(10.dp))
-         sysText?.let { Text(it) }
+      sysText?.let { Text(it, Modifier.weight(1f)) }
          sysVal?.let { v -> TextButton(onClick = { setDelay(v) }) { Text("Utiliser") } }
      }
         }
