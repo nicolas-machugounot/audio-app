@@ -45,43 +45,6 @@ class MediaListener : NotificationListenerService() {
 fun hasNotificationAccess(ctx: Context) =
     NotificationManagerCompat.getEnabledListenerPackages(ctx).contains(ctx.packageName)
 
-object NowPlayingFactory {
-    fun create(ctx: Context): NowPlayingSource = SpotifyBroadcastSource(ctx)
-}
-
-class SpotifyBroadcastSource(private val ctx: Context) : NowPlayingSource {
-    private val _state = MutableStateFlow<NowPlaying?>(null)
-    override val state: StateFlow<NowPlaying?> = _state
-
-    private val receiver = object : BroadcastReceiver() {
-        override fun onReceive(c: Context, i: Intent) {
-            when (i.action) {
-                META -> _state.value = NowPlaying(
-                    title = i.getStringExtra("track").orEmpty(),
-                    artist = i.getStringExtra("artist").orEmpty(),
-                    album = i.getStringExtra("album").orEmpty(),
-                    durationMs = i.getIntExtra("length", 0).toLong(),
-                    isPlaying = _state.value?.isPlaying ?: true,
-                    source = "Spotify")
-                STATE -> _state.value = _state.value?.copy(
-                    isPlaying = i.getBooleanExtra("playing", false),
-                    positionMs = i.getIntExtra("playbackPosition", 0).toLong())
-            }
-        }
-    }
-    override fun start() {
-        val f = IntentFilter().apply { addAction(META); addAction(STATE) }
-        ContextCompat.registerReceiver(ctx, receiver, f, ContextCompat.RECEIVER_EXPORTED)
-    }
-    override fun stop() = ctx.unregisterReceiver(receiver)
-
-    companion object {
-        const val META = "com.spotify.music.metadatachanged"
-        const val STATE = "com.spotify.music.playbackstatechanged"
-    }
-}
-
-
 object NowPlayingTracker {
     private var msm: MediaSessionManager? = null
     private var ctrl: MediaController? = null
